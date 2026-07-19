@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gärtner — Официальный магазин немецкого инструмента</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="logo-block">
+          <div class="logo">GÄRTNER</div>
+        </div>
+
+        <nav class="main-menu">
+          <a href="#catalog" onclick="filterCategory('all')">Весь каталог</a>
+          <a href="#catalog" onclick="filterCategory('welding')">Сварка</a>
+          <a href="#catalog" onclick="filterCategory('saws')">Бензопилы</a>
+          <a href="#callback-section">Контакты</a>
+        </nav>
+
+        <div class="cart-widget" onclick="toggleCart()">
+          Корзина
+          <span class="cart-count" id="cart-idx">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Профессиональный инструмент Gärtner</h1>
+        <p>
+          Прямые поставки из Германии. Расширенная гарантия 5 лет, собственный
+          сервисный центр и быстрая доставка по всей РФ.
+        </p>
+        <a href="#catalog" class="btn-primary">Перейти к покупкам</a>
+      </div>
+    </section>
+
+    <main class="catalog-container" id="catalog">
+      <h2 class="section-title">Каталог оборудования</h2>
+
+      <div class="category-tabs">
+        <button
+          class="tab-btn active"
+          id="tab-all"
+          onclick="filterCategory('all')"
+        >
+          Все товары
+        </button>
+        <button
+          class="tab-btn"
+          id="tab-welding"
+          onclick="filterCategory('welding')"
+        >
+          Сварочное оборудование
+        </button>
+        <button class="tab-btn" id="tab-saws" onclick="filterCategory('saws')">
+          Бензопилы и садовая техника
+        </button>
+      </div>
+
+      <div class="products-grid" id="products-container">
+        <!-- Карточки генерируются динамически через JS из базы данных товаров -->
+      </div>
+    </main>
+
+    <section class="callback-section" id="callback-section">
+      <div class="callback-container">
+        <div class="callback-info">
+          <h2>Не нашли нужную модель?</h2>
+          <p>
+            Оставьте заявку, и наш технический специалист подберет инструмент
+            под ваши задачи за 10 минут.
+          </p>
+          <div class="phone-display">8 (800) 555-35-35</div>
+          <p class="working-hours">Пн-Пт: 09:00 — 18:00 (МСК)</p>
+        </div>
+        <div class="callback-form-box">
+          <form id="leadForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <label>Ваше имя</label>
+              <input type="text" placeholder="Иван" required />
+            </div>
+            <div class="form-group">
+              <label>Телефон</label>
+              <input type="tel" placeholder="+7 (999) 000-00-00" required />
+            </div>
+            <button type="submit" class="submit-btn">Перезвоните мне</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-content">
+        <span class="close-modal" onclick="toggleCart()">&times;</span>
+        <h2>Ваша корзина</h2>
+        <div class="cart-items-list" id="cartItems">
+          <!-- Товары добавляются из JS -->
+        </div>
+        <div class="cart-summary">
+          <span>Итого к оплате:</span>
+          <span id="cartTotal">0 ₽</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">
+          Оформить заказ
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <p>
+          &copy; 2026 GÄRTNER Werkzeuge GmbH. Все права защищены. Доставка в ПВЗ
+          и курьером.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
